@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+# drawio: the draw.io Desktop CLI from $DRAWIO_CMD, PATH, the macOS app, or the WSL
+# Windows installs; exit 127 when none is found. On WSL, absolute Linux paths become
+# Windows paths: the exe resolves "/x" against the cwd's drive, which breaks under a Windows mount.
+self_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+
+find_native() {
+  local IFS=: d
+  for d in $PATH; do
+    [ "$(cd "$d" 2>/dev/null && pwd)" = "$self_dir" ] && continue
+    for n in drawio draw.io; do [ -x "$d/$n" ] && { echo "$d/$n"; return; }; done
+  done
+  [ -x /Applications/draw.io.app/Contents/MacOS/draw.io ] && echo /Applications/draw.io.app/Contents/MacOS/draw.io
+}
+
+find_windows() {
+  local p reg dir
+  for p in /mnt/[a-z]/Program\ Files/draw.io/draw.io.exe \
+           /mnt/[a-z]/Users/*/AppData/Local/Programs/draw.io/draw.io.exe; do
+    [ -f "$p" ] && { echo "$p"; return; }
+  done
+  for reg in 'HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall' \
+             'HKLM\Software\Microsoft\Windows\CurrentVersion\Uninstall'; do
+    dir=$(reg.exe query "$reg" /s /v InstallLocation 2>/dev/null | grep -i 'REG_SZ.*draw\.io' | head -1 |
+          sed 's/.*REG_SZ[[:space:]]*//' | tr -d '\r')
+    [ -n "$dir" ] && [ -f "$(wslpath -u "${dir%\\}")/draw.io.exe" ] && { echo "$(wslpath -u "${dir%\\}")/draw.io.exe"; return; }
+  done
+}
+
+wsl=0; grep -qi microsoft /proc/version 2>/dev/null && wsl=1
+exe=${DRAWIO_CMD:-$(find_native)}
+[ -z "$exe" ] && [ $wsl = 1 ] && exe=$(find_windows)
+[ -n "$exe" ] || { echo "drawio: no draw.io Desktop CLI found; set DRAWIO_CMD or install draw.io Desktop" >&2; exit 127; }
+
+if [ $wsl = 1 ] && [[ $exe == *.exe ]]; then
+  args=()
+  for a in "$@"; do
+    if [[ $a == /* ]]; then
+      if [ -e "$a" ]; then a=$(wslpath -w "$a")
+      elif [ -d "$(dirname "$a")" ]; then a="$(wslpath -w "$(dirname "$a")")\\$(basename "$a")"
+      fi
+    fi
+    args+=("$a")
+  done
+  "$exe" "${args[@]}" | tr -d '\r'
+  exit "${PIPESTATUS[0]}"
+fi
+exec "$exe" "$@"

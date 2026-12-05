@@ -1,0 +1,24 @@
+{
+  "title": "Retrieval pipeline",
+  "direction": "LR",
+  "groups": [
+    {"id": "offline", "label": "Offline"},
+    {"id": "online", "label": "Online"}
+  ],
+  "roles": {"data": "blue", "service": "green", "model": "orange"},
+  "nodes": [
+    {"id": "corpus",  "label": "Corpus",               "type": "store",   "group": "offline", "role": "data"},
+    {"id": "embed",   "label": "Embed",                "type": "process", "group": "offline", "role": "service"},
+    {"id": "index",   "label": "Vector index",         "type": "store",   "group": "offline", "role": "data"},
+    {"id": "query",   "label": "Query",                "type": "data",    "group": "online",  "role": "data"},
+    {"id": "rerank",  "label": "Cross-encoder rerank", "type": "model",   "group": "online",  "role": "model"},
+    {"id": "context", "label": "Context",              "type": "data",    "group": "online",  "role": "data"}
+  ],
+  "edges": [
+    {"from": "corpus", "to": "embed"},
+    {"from": "embed",  "to": "index"},
+    {"from": "index",  "to": "rerank", "label": "top-k"},
+    {"from": "query",  "to": "rerank"},
+    {"from": "rerank", "to": "context"}
+  ]
+}

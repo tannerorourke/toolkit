@@ -1,0 +1,26 @@
+{
+  "voices": {
+    "peer-verify": {"globs": ["*.tex"]},
+    "generalist-evidence": {"globs": []},
+    "self-decide": {"globs": []},
+    "executor-instruct": {"globs": ["CLAUDE.md", "AGENTS.md", "SKILL.md", ".claude/rules/*.md", ".claude/skills/*/*.md", ".claude/skills/*/*/*.md", "plugins/*/skills/*/*.md", "plugins/*/skills/*/*/*.md", "plugins/*/agents/*.md"]},
+    "non-technical-instruct": {"globs": []},
+    "generalist-convict": {"globs": []},
+    "move-to-act": {"globs": []},
+    "peer-explain": {"globs": [], "nearest": "peer-verify", "routes": "a study note: the reader is a peer, the note's own subject excluded"},
+    "generalist-explain": {"globs": ["README.md"]}
+  },
+  "surfaces": {
+    "essay": {"globs": [], "voice": "generalist-evidence"},
+    "research-paper": {"globs": ["*.tex"], "voice": "peer-verify"},
+    "outreach": {"globs": [], "voice": "move-to-act"}
+  },
+  "test": [
+    ["/work/repo/README.md", "generalist-explain", null],
+    ["/work/repo/paper/main.tex", "peer-verify", "research-paper"],
+    ["/work/repo/CLAUDE.md", "executor-instruct", null],
+    ["/home/user/.claude/skills/deploy/references/steps.md", "executor-instruct", null],
+    ["/work/repo/plugins/tools/skills/deploy/SKILL.md", "executor-instruct", null],
+    ["/work/notes/2026-01-01.md", null, null]
+  ]
+}

@@ -1,36 +1,44 @@
 # toolkit
 
-Two Claude Code plugins for work that runs from a written plan. I use them to hand most of a build to cheaper models and still check every piece before it counts as done.
+Six Claude Code plugins I work with every day.
 
 | Plugin | What it gives |
 |---|---|
 | `executor` | Five skills that take a plan from a written contract to a checked result, and five agents to hand the work to. Its hooks run the gate each time an implementer stops, keep the read-only agents to read-only shell commands, and list parked ideas when a session starts. |
 | `roster` | One skill, `practices`, that routes a kind of work to the pack files that govern it: the experience rules every project passes, a design procedure with rules for five media (gui, conversation, output, voice, api), and four review lenses for the critic (brief, code, design, accessibility). |
 
-Each plugin installs alone. `roster` names the executor's agents where they help and runs every pack inline without them. Neither needs a server or an API key beyond Claude Code itself.
+| `scribe` | Four skills for writing: `write-code` (code style and a comment budget), `diagram-style` (a content contract for draw.io diagrams), `use-voice` (picks a voice for any prose by reader and purpose) and `blame-voice` (repairs a voice rule after a draft I reverted). Two hooks check every write: one blocks Python comments past the budget, the other blocks a short list of mechanical prose faults in markdown. |
+| `counsel` | Four skills for thinking before building: `brainstorm` (an open idea to an approved plan file), `opinion` (an adversarial read of a plan already on the table), `research` (tiered multi-source research to a cited report, with a research agent and a citation checker) and `summarize-doc` (structured extraction from a long document). |
+| `smith` | Making the tools themselves: `create-skill` (write, validate and repair an Agent Skill) and `create-agent` (reason an agent design through to a brief before building it). |
+| `operator` | Three skills for long running work: `run-wsl` (launch a local command under a memory cap, detached, with an exit line), `monitor-proc` (watch a job until it ends and prove it is alive meanwhile) and `ssh` (reach a rented node, set it up, run inside tmux, tear it down). |
+
+Each plugin installs alone. A skill that helps another names it with its plugin prefix (`scribe:use-voice`, `counsel:research`) and works without it. None needs a server or an API key beyond Claude Code itself.
 
 ## Install
 
 From my plugin index:
 
-```
+```bash
 claude plugin marketplace add tannerorourke/plugins
 claude plugin install executor@tannerorourke
 claude plugin install roster@tannerorourke
+claude plugin install scribe@tannerorourke
+claude plugin install counsel@tannerorourke
+claude plugin install smith@tannerorourke
+claude plugin install operator@tannerorourke
 ```
 
 To change the plugins, clone the repository and add the working tree as its own marketplace. An edit is then live in the next session:
 
-```
+```bash
 git clone https://github.com/tannerorourke/toolkit
 claude plugin marketplace add ./toolkit
-claude plugin install executor@toolkit
-claude plugin install roster@toolkit
+claude plugin install executor@toolkit    # and roster, scribe, counsel, smith, operator the same way
 ```
 
 ## The loop
 
-A project holds any number of plan files. Each plan holds checkpoints, and each checkpoint is a contract with four fields: Inputs, Deliverable, Acceptance, and Non-goals. The session that owns the plan runs the skills in order:
+A project holds any number of plan files. Each plan holds checkpoints, and each checkpoint is a contract with four fields: Inputs, Deliverable, Acceptance, and Non-goals. The session loads the below skills in order:
 
 | Skill | Does |
 |---|---|
@@ -40,8 +48,6 @@ A project holds any number of plan files. Each plan holds checkpoints, and each 
 | `executor:close` | writes the run's trace to `<traces_dir>/<project>/<run_id>.json` (`scripts/close.py`) |
 | `executor:make-task-reminder` | captures a passing thought as one ledger line (`scripts/thoughts.py`) |
 | `roster:practices` | routes a practice, such as a gui or a conversation, to the pack files that govern it |
-
-An acceptance code span starting with `$ ` is a command the gate runs. A span followed by `exists` is a path check.
 
 ## Agents
 
@@ -64,9 +70,20 @@ python3 plugins/executor/scripts/toolkit_profile.py            # whole resolved 
 python3 plugins/executor/scripts/toolkit_profile.py traces_dir # one value
 ```
 
+Two more keys belong to `scribe`, with defaults in `plugins/scribe/profile.example.json`:
+
+| Key | Default | Does |
+|---|---|---|
+| `comment_check_roots` | `[]` | folders whose Python files the comment hook checks; an empty list checks every path |
+| `voice_pack` | `null` | a folder holding your own writing excerpts, surfaces and path globs for `use-voice`, read before the plugin's blank ones |
+
+A plugin update replaces every file inside the plugin, so nothing personal is kept there. Seven skills read a `references/profile.md` for values that differ by person or machine (where plans live, the memory cap, where draw.io is installed). Put your own copy at `~/.claude/toolkit/profiles/<skill>.md` and the skill reads it in place of the shipped one. The skills are `create-skill`, `brainstorm`, `research`, `summarize-doc`, `run-wsl`, `ssh` and `diagram-style`.
+
+`use-voice` ships with blank anchors: it drafts from its rules until you give it passages of your own writing. `plugins/scribe/skills/use-voice/routing.md` shows how to lay out a voice pack.
+
 ## Requirements
 
-Python 3.11+ with `jsonschema`.
+Python 3.11+ with `jsonschema` for `executor`. The other plugins' scripts use the standard library and bash. `diagram-style` needs draw.io Desktop for image export, and `operator` expects `systemd-run` and `tmux` where a job runs.
 
 ## License
 

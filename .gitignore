@@ -11,3 +11,4 @@ profile.json
 
 # Tests and validation data are kept out of version control.
 tests/
+evals/

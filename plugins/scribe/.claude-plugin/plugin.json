@@ -1,0 +1,8 @@
+{
+  "name": "scribe",
+  "version": "0.1.0",
+  "author": {"name": "Tanner O'Rourke"},
+  "license": "MIT",
+  "homepage": "https://github.com/tannerorourke/toolkit",
+  "description": "Writing standards for code, diagrams, and prose: a code style with a comment budget, a diagram contract, a voice selector with its repair command, and two hooks that check comments and prose on every write."
+}

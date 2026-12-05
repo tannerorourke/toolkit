@@ -1,0 +1,8 @@
+{
+  "name": "counsel",
+  "version": "0.1.0",
+  "author": {"name": "Tanner O'Rourke"},
+  "license": "MIT",
+  "homepage": "https://github.com/tannerorourke/toolkit",
+  "description": "Four skills for deciding before building: 'brainstorm' works an idea into an approved plan, 'opinion' stress-tests any stance, 'research' runs tiered cited research, from a quick scout to a parallel panel, and 'summarize-doc' extracts structure from a long document."
+}

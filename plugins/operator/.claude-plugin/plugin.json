@@ -1,0 +1,8 @@
+{
+  "name": "operator",
+  "version": "0.1.0",
+  "author": {"name": "Tanner O'Rourke"},
+  "license": "MIT",
+  "homepage": "https://github.com/tannerorourke/toolkit",
+  "description": "Three skills for running work unattended: one launches a local command under a memory cap with an exit line, one watches a long job and proves it is alive, and one gains and keeps access to a rented node."
+}

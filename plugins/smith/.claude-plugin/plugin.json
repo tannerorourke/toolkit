@@ -1,0 +1,8 @@
+{
+  "name": "smith",
+  "version": "0.1.0",
+  "author": {"name": "Tanner O'Rourke"},
+  "license": "MIT",
+  "homepage": "https://github.com/tannerorourke/toolkit",
+  "description": "Two skills for building on Claude: one authors, validates, and repairs Agent Skills, and one reasons an agent or multi-agent design through to an approved brief."
+}

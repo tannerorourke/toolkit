@@ -1,6 +1,6 @@
 {
   "name": "toolkit",
-  "description": "Claude Code plugins for plan-driven project execution.",
+  "description": "Claude Code plugins including single/multi agent systems for coding and research, plus skill packs for a variety of use cases.",
   "owner": {
     "name": "Tanner O'Rourke"
   },
@@ -14,6 +14,26 @@
       "name": "roster",
       "source": "./plugins/roster",
       "description": "Practice packs for a roster of agent roles: the experience core every project passes, its media, and the rules each practice follows."
+    },
+    {
+      "name": "smith",
+      "source": "./plugins/smith",
+      "description": "Skill and agent authoring: writes, validates, and repairs Agent Skills, and reasons an agent design through to an approved brief."
+    },
+    {
+      "name": "counsel",
+      "source": "./plugins/counsel",
+      "description": "Thinking aids: brainstorm an idea into a plan, stress-test a decision, run cited multi-source research, and extract structure from long documents."
+    },
+    {
+      "name": "operator",
+      "source": "./plugins/operator",
+      "description": "Long-running work: launch a local command under a memory cap, watch a job until it ends, and reach a rented node over ssh."
+    },
+    {
+      "name": "scribe",
+      "source": "./plugins/scribe",
+      "description": "Writing standards: code style and comment budget, diagram contract, prose voice selection, and hooks that check comments and prose on write."
     }
   ]
 }
