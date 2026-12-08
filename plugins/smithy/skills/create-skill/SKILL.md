@@ -55,7 +55,7 @@ List the target skills directory and read every sibling's description before wri
 | Reference file inside an existing skill | The material has no trigger of its own; it is consulted while another skill runs | A file under that skill's `references/`, linked from its `SKILL.md` |
 | Replace | The sibling is stale and the new skill covers it | The new skill, the sibling's folder removed, and every reference updated |
 
-The `## See Also` convention: every skill ends on this section, with one bullet per related skill and each skill named once. The parent comes first, as `- parent-name: parent skill; apply first, this skill adds [x]`. Every other related skill follows: each sibling named in a negative trigger, and each skill the body hands work to. Write `- skill-name: sibling; [what it owns or when to go there]` for a skill in the same directory, and `related;` in place of `sibling;` for one that ships with a plugin or the host. A skill with no related skill omits the section. The parent holds every rule two or more children share; a child never restates one. `scribe:use-voice` is the parent of every prose skill.
+The `## See Also` convention: every skill ends on this section, with one bullet per related skill and each skill named once. The parent comes first, as `- parent-name: parent skill; apply first, this skill adds [x]`. Every other related skill follows: each sibling named in a negative trigger, and each skill the body hands work to. Write `- skill-name: sibling; [what it owns or when to go there]` for a skill in the same directory, and `related;` in place of `sibling;` for one that ships with a plugin or the host. A skill with no related skill omits the section. The parent holds every rule two or more children share; a child never restates one. `squire:use-voice` is the parent of every prose skill.
 
 ## Step 1: pin two or three use cases
 
@@ -102,7 +102,7 @@ If the skill has close siblings, add the negative trigger now rather than after 
 
 ## Step 3: write the body
 
-Start from `assets/SKILL-template.md`. Keep it under 5000 words. Invoke `scribe:use-voice` before writing the body; a `SKILL.md` is executor / instruct, and a skill that will be re-read after compaction stays under 5KB.
+Start from `assets/SKILL-template.md`. Keep it under 5000 words. Invoke `squire:use-voice` before writing the body; a `SKILL.md` is executor / instruct, and a skill that will be re-read after compaction stays under 5KB.
 
 Order matters: critical rules at the top, then instructions in execution order, then examples, then troubleshooting, then references, and `## See Also` last. Anything the model must not miss goes near the top under an explicit heading, and load-bearing rules are worth repeating.
 
@@ -178,5 +178,5 @@ Same order, cheapest checks first: run `scripts/validate_skill.py`, then read th
 
 ## See Also
 
-- scribe:use-voice: parent skill; apply first, this skill adds the skill contract: frontmatter, sibling placement, body structure, validation, and testing.
+- squire:use-voice: parent skill; apply first, this skill adds the skill contract: frontmatter, sibling placement, body structure, validation, and testing.
 - create-agent: sibling; designs an agent or subagent, the model in a loop that loads the skills this one authors.

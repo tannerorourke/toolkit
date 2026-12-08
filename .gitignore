@@ -1,4 +1,4 @@
-# Python caches, virtualenvs, and personal profiles.
+# Python caches, virtualenvs, and personal profiles
 __pycache__/
 *.pyc
 .venv/
@@ -6,9 +6,9 @@ __pycache__/
 profile.json
 !profile.example.json
 
-# Gate verdicts written beside the work.
+# Gate verdicts written beside the work
 .executor/
 
-# Tests and validation data are kept out of version control.
+# Tests and validation data
 tests/
 evals/

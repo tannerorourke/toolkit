@@ -180,7 +180,7 @@ def main() -> None:
         "Rewrite the flagged spans in place. An em dash becomes a comma, a colon, "
         "or a new sentence. Underscore italics become single asterisks. A 'not X, "
         "but Y' keeps Y and drops the contrast. The rules are the Mechanics list in the "
-        "scribe:use-voice skill's SKILL.md, invariant 5; the voice is in the skill."
+        "squire:use-voice skill's SKILL.md, invariant 5; the voice is in the skill."
     )
     print(json.dumps({"decision": "block", "reason": "\n\n".join(lines)}))
 

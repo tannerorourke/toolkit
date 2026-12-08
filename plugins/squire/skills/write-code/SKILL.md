@@ -88,7 +88,7 @@ Compressing one: lead with the label, delete the illustration, delete the restat
 | `.ts`, `.tsx`, `.js`, `.jsx` | `languages/typescript.md` |
 | anything else | core only |
 
-Read the file before drafting. `$0` names a language outright (`/scribe:write-code python`); with no name, the extension of `$1` or of the file being edited picks it. A language with no file drafts on the core alone, and that is declared in one line before the edit.
+Read the file before drafting. `$0` names a language outright (`/squire:write-code python`); with no name, the extension of `$1` or of the file being edited picks it. A language with no file drafts on the core alone, and that is declared in one line before the edit.
 
 ## Checklist, before returning
 

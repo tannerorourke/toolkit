@@ -52,8 +52,8 @@ Sections, in order: Goal; Wants (the user's words, each traced into the plan); D
 | A fact needing over three searches | `research`, in the background |
 | Where a project stands | the project-overview skill the profile names |
 | A third opinion on a contested or costly choice | `opinion` |
-| A picture of the options or design | `scribe:diagram-style` |
-| Who uses it and how, before any plan is approved: the experience core | `roster:practices` |
+| A picture of the options or design | `squire:diagram-style` |
+| Who uses it and how, before any plan is approved: the experience core | `guild:practices` |
 | Checkpoints | `executor:contract` |
 | Work for an agent | `executor:brief` |
 | The idea becomes a project | the project-scaffolding skill the profile names |
@@ -78,8 +78,8 @@ Sections, in order: Goal; Wants (the user's words, each traced into the plan); D
 
 - opinion: sibling; stress-tests a plan that already exists
 - research: sibling; multi-source research for a fact needing over three searches
-- scribe:diagram-style: related; draws the options or design
+- squire:diagram-style: related; draws the options or design
 - executor:contract: related; turns the plan into checkpoints
 - executor:brief: related; writes work for an agent
 - executor:make-task-reminder: related; parks an idea for later
-- roster:practices: related; the experience core before a plan is approved
+- guild:practices: related; the experience core before a plan is approved

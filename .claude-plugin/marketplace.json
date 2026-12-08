@@ -11,13 +11,13 @@
       "description": "Project executor that compiles plans into contracted checkpoints, briefs cheap delegates, gates their work, and writes a trace at close."
     },
     {
-      "name": "roster",
-      "source": "./plugins/roster",
+      "name": "guild",
+      "source": "./plugins/guild",
       "description": "Practice packs for a roster of agent roles: the experience core every project passes, its media, and the rules each practice follows."
     },
     {
-      "name": "smith",
-      "source": "./plugins/smith",
+      "name": "smithy",
+      "source": "./plugins/smithy",
       "description": "Skill and agent authoring: writes, validates, and repairs Agent Skills, and reasons an agent design through to an approved brief."
     },
     {
@@ -26,13 +26,13 @@
       "description": "Thinking aids: brainstorm an idea into a plan, stress-test a decision, run cited multi-source research, and extract structure from long documents."
     },
     {
-      "name": "operator",
-      "source": "./plugins/operator",
+      "name": "odd-job",
+      "source": "./plugins/odd-job",
       "description": "Long-running work: launch a local command under a memory cap, watch a job until it ends, and reach a rented node over ssh."
     },
     {
-      "name": "scribe",
-      "source": "./plugins/scribe",
+      "name": "squire",
+      "source": "./plugins/squire",
       "description": "Writing standards: code style and comment budget, diagram contract, prose voice selection, and hooks that check comments and prose on write."
     }
   ]

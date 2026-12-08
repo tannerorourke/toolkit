@@ -178,7 +178,7 @@ Open `references/diagnosis.md`, map each symptom to the layer that failed, and r
 - counsel:brainstorm: related; works an idea that is still open, and owns the plan file a brief can live in.
 - counsel:opinion: related; stress-tests a brief that is contested or costly to reverse.
 - counsel:research: related; refreshes an evidence row that names a model, a score, or a price before the user builds on it, and covers a topic the evidence file lists as outside it.
-- scribe:use-voice: related; governs the prompt text inside an agent file, in the executor-instruct voice.
+- squire:use-voice: related; governs the prompt text inside an agent file, in the executor-instruct voice.
 - executor:contract, executor:brief: related; write checkpoint contracts and dispatch work to agents that exist.
 - workflow-authoring: related; writes a Workflow script.
 - claude-api: related; covers Claude API and Agent SDK code.

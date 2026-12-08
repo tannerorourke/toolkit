@@ -1,6 +1,6 @@
 ---
 name: blame-voice
-description: Audit a piece of Claude-written prose the user reverted or disliked, classify the fault, and emit one repair to the use-voice skill. Use only when the user types /scribe:blame-voice with a file path or pasted span.
+description: Audit a piece of Claude-written prose the user reverted or disliked, classify the fault, and emit one repair to the use-voice skill. Use only when the user types /squire:blame-voice with a file path or pasted span.
 disable-model-invocation: true
 argument-hint: "[file path or pasted span] [what was wrong]"
 ---
@@ -30,4 +30,4 @@ An answer the user gave to a mid-draft question applies to that document only. W
 ## See Also
 
 - use-voice: parent; the rows, invariants, anchors and surfaces this command repairs
-- smith:create-skill: related; its validator checks a repaired `SKILL.md`
+- smithy:create-skill: related; its validator checks a repaired `SKILL.md`

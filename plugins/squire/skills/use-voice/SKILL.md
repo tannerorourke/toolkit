@@ -1,6 +1,6 @@
 ---
 name: use-voice
-description: Write in a variety of voices. Use when creating or editing any user/agent-authored file, message, or blurb, including (but not limited to) markdown notes, research findings, essays, documentation, README.md, CLAUDE.md, or speaking on the user's behalf (email, text, LinkedIn post/outreach). Never used to write code, commit messages or resume text. Instructs a core voice, then matches file path patterns and surface (essay, research-paper, outreach, and any a voice pack adds) for additional instructions. Name outright using /scribe:use-voice [voice|surface] [path].
+description: Write in a variety of voices. Use when creating or editing any user/agent-authored file, message, or blurb, including (but not limited to) markdown notes, research findings, essays, documentation, README.md, CLAUDE.md, or speaking on the user's behalf (email, text, LinkedIn post/outreach). Never used to write code, commit messages or resume text. Instructs a core voice, then matches file path patterns and surface (essay, research-paper, outreach, and any a voice pack adds) for additional instructions. Name outright using /squire:use-voice [voice|surface] [path].
 argument-hint: "[voice|surface] [path]"
 metadata:
   author: Tanner O'Rourke
@@ -101,7 +101,7 @@ Any hit is rewritten before returning.
 
 ## Repairs
 
-A draft the user reverts or rewrites goes through `/scribe:blame-voice`, which classifies the fault (wrong cell, wrong rule, rule not followed) and emits one repair: a row in the tables above, an invariant, a glob in the routes file, a contract line in a surface, or a before/after pair in the cell's anchor. 
+A draft the user reverts or rewrites goes through `/squire:blame-voice`, which classifies the fault (wrong cell, wrong rule, rule not followed) and emits one repair: a row in the tables above, an invariant, a glob in the routes file, a contract line in a surface, or a before/after pair in the cell's anchor. 
 
 Never edit a rule unprompted; suggest the command. After a repair to an invariant or a floor row, regrade every cell on the eval briefs the user keeps.
 

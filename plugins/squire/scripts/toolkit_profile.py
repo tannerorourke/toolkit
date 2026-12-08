@@ -1,4 +1,4 @@
-"""Resolve the scribe profile: real copy overlaid on the shipped example.
+"""Resolve the squire profile: real copy overlaid on the shipped example.
 
 Used by: sibling scripts (import toolkit_profile as profile; profile.get('comment_check_roots')) and the CLI
   python3 toolkit_profile.py [key]
