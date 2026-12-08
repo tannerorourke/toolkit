@@ -4,5 +4,5 @@
   "author": {"name": "Tanner O'Rourke"},
   "license": "MIT",
   "homepage": "https://github.com/tannerorourke/toolkit",
-  "description": "Writing standards for code, diagrams, and prose: a code style with a comment budget, a diagram contract, a voice selector with its repair command, and two hooks that check comments and prose on every write."
+  "description": "Writing standards for code, diagrams, and prose: a code style with a comment budget, a draw.io diagram contract, a voice picked by reader and purpose with its repair command, and two hooks that check Python comments and markdown prose on every write."
 }

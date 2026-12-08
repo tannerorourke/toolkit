@@ -4,5 +4,5 @@
   "author": {"name": "Tanner O'Rourke"},
   "license": "MIT",
   "homepage": "https://github.com/tannerorourke/toolkit",
-  "description": "A project executor that compiles plans into contracted checkpoints, briefs cheap delegates, gates their work, and writes a trace at close."
+  "description": "Runs a written plan as contracted checkpoints: briefs a delegate agent for each one, gates the result with the checkpoint's own acceptance commands, and writes a trace of the run at close."
 }

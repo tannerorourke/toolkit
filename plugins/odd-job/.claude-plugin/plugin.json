@@ -4,5 +4,5 @@
   "author": {"name": "Tanner O'Rourke"},
   "license": "MIT",
   "homepage": "https://github.com/tannerorourke/toolkit",
-  "description": "Three skills for running work unattended: one launches a local command under a memory cap with an exit line, one watches a long job and proves it is alive, and one gains and keeps access to a rented node."
+  "description": "Work that outlives a turn: launch a local command under a memory cap with an exit line, watch a job until it ends, and reach, set up and tear down a rented node over ssh."
 }

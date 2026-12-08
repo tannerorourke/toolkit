@@ -1,0 +1,148 @@
+{
+  "sources": [
+    {
+      "id": "cc-skills",
+      "group": "claude-code",
+      "url": "https://code.claude.com/docs/en/skills.md",
+      "governs": "skill locations, frontmatter fields, user-invoked skills and commands, argument substitution, how skills load",
+      "feeds": ["skills/create-skill/SKILL.md", "skills/create-skill/references/troubleshooting.md"],
+      "checked": null
+    },
+    {
+      "id": "cc-subagents",
+      "group": "claude-code",
+      "url": "https://code.claude.com/docs/en/sub-agents.md",
+      "governs": "subagent file format, frontmatter fields, tool and model selection, what a subagent may spawn",
+      "feeds": ["skills/create-agent/SKILL.md", "skills/create-agent/references/coding-agent-architecture.md"],
+      "checked": null
+    },
+    {
+      "id": "cc-agent-teams",
+      "group": "claude-code",
+      "url": "https://code.claude.com/docs/en/agent-teams.md",
+      "governs": "parallel agents that message each other, when a team beats subagents",
+      "feeds": ["skills/create-agent/SKILL.md", "skills/create-agent/references/coding-agent-architecture.md"],
+      "checked": null
+    },
+    {
+      "id": "cc-hooks",
+      "group": "claude-code",
+      "url": "https://code.claude.com/docs/en/hooks.md",
+      "governs": "hook events that enforce a rule every time, such as Stop and SubagentStop gates",
+      "feeds": ["skills/create-skill/SKILL.md", "skills/create-agent/references/coding-agent-architecture.md"],
+      "checked": null
+    },
+    {
+      "id": "cc-plugins",
+      "group": "claude-code",
+      "url": "https://code.claude.com/docs/en/plugins/manifest-reference.md",
+      "governs": "where a plugin's skills, agents, and hooks live, and how a plugin skill is named",
+      "feeds": ["skills/create-skill/SKILL.md", "skills/create-skill/references/patterns.md"],
+      "checked": null
+    },
+    {
+      "id": "cc-best-practices",
+      "group": "claude-code",
+      "url": "https://code.claude.com/docs/en/best-practices.md",
+      "governs": "verification, context management, and subagent use in Claude Code sessions",
+      "feeds": ["skills/create-agent/references/evidence.md"],
+      "checked": null
+    },
+    {
+      "id": "api-skills-overview",
+      "group": "anthropic",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview",
+      "governs": "skill structure, progressive disclosure levels, and which surfaces load skills",
+      "feeds": ["skills/create-skill/SKILL.md"],
+      "checked": null
+    },
+    {
+      "id": "api-skills-best-practices",
+      "group": "anthropic",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices",
+      "governs": "description writing, body length, bundled files, evaluation of a skill",
+      "feeds": ["skills/create-skill/SKILL.md", "skills/create-skill/references/testing.md", "skills/create-skill/references/troubleshooting.md"],
+      "checked": null
+    },
+    {
+      "id": "skills-spec",
+      "group": "anthropic",
+      "url": "https://agentskills.io/specification",
+      "governs": "the open SKILL.md format: required and optional frontmatter fields, name and description limits",
+      "feeds": ["skills/create-skill/SKILL.md"],
+      "checked": null
+    },
+    {
+      "id": "eng-agent-skills",
+      "group": "anthropic",
+      "url": "https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills",
+      "governs": "why skills exist and the patterns that make them work",
+      "feeds": ["skills/create-skill/references/patterns.md"],
+      "checked": null
+    },
+    {
+      "id": "eng-effective-agents",
+      "group": "anthropic",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "governs": "workflow versus agent, and the simplest pattern that passes",
+      "feeds": ["skills/create-agent/SKILL.md", "skills/create-agent/references/evidence.md"],
+      "checked": null
+    },
+    {
+      "id": "eng-multi-agent-research",
+      "group": "anthropic",
+      "url": "https://www.anthropic.com/research/multi-agent-research-system",
+      "governs": "orchestrator and worker costs, token multiples, and delegation briefs",
+      "feeds": ["skills/create-agent/references/evidence.md"],
+      "checked": null
+    },
+    {
+      "id": "eng-long-running-harness",
+      "group": "anthropic",
+      "url": "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents",
+      "governs": "durable state in files, end-to-end verification, and done-checks for long runs",
+      "feeds": ["skills/create-agent/references/evidence.md"],
+      "checked": null
+    },
+    {
+      "id": "codex-skills",
+      "group": "openai",
+      "url": "https://learn.chatgpt.com/docs/build-skills",
+      "governs": "how Codex loads SKILL.md folders, where they live, and which fields it reads",
+      "feeds": ["skills/create-skill/SKILL.md", "skills/create-skill/references/troubleshooting.md"],
+      "checked": null
+    },
+    {
+      "id": "codex-agents-md",
+      "group": "openai",
+      "url": "https://learn.chatgpt.com/docs/agent-configuration/agents-md",
+      "governs": "how Codex layers AGENTS.md instruction files",
+      "feeds": ["skills/create-agent/references/coding-agent-architecture.md"],
+      "checked": null
+    },
+    {
+      "id": "openai-agents-sdk",
+      "group": "openai",
+      "url": "https://openai.github.io/openai-agents-python/multi_agent/",
+      "governs": "handoffs versus agents as tools, and orchestration by code versus by model",
+      "feeds": ["skills/create-agent/references/evidence.md"],
+      "checked": null
+    },
+    {
+      "id": "openai-harness-engineering",
+      "group": "openai",
+      "url": "https://openai.com/index/harness-engineering/",
+      "governs": "harness design for coding agents",
+      "feeds": ["skills/create-agent/references/evidence.md"],
+      "checked": null
+    },
+    {
+      "id": "openai-agents-guide",
+      "group": "openai",
+      "url": "https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf",
+      "governs": "when to build an agent, single versus multi-agent, and guardrails",
+      "feeds": ["skills/create-agent/references/evidence.md"],
+      "checked": null
+    }
+  ]
+}

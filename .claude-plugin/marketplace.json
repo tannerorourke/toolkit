@@ -8,32 +8,32 @@
     {
       "name": "executor",
       "source": "./plugins/executor",
-      "description": "Project executor that compiles plans into contracted checkpoints, briefs cheap delegates, gates their work, and writes a trace at close."
+      "description": "Runs a written plan as contracted checkpoints: briefs a delegate agent for each one, gates the result with the checkpoint's own acceptance commands, and writes a trace of the run at close."
     },
     {
       "name": "guild",
       "source": "./plugins/guild",
-      "description": "Practice packs for a roster of agent roles: the experience core every project passes, its media, and the rules each practice follows."
+      "description": "Practice packs a session or a delegate reads before it works: the experience rules every project passes, a design procedure with rules for five media, and four review lenses, routed by one skill."
     },
     {
       "name": "smithy",
       "source": "./plugins/smithy",
-      "description": "Skill and agent authoring: writes, validates, and repairs Agent Skills, and reasons an agent design through to an approved brief."
+      "description": "Authoring for Claude's own tools: write, validate and repair an Agent Skill, and reason an agent or multi-agent design through to an approved brief."
     },
     {
       "name": "counsel",
       "source": "./plugins/counsel",
-      "description": "Thinking aids: brainstorm an idea into a plan, stress-test a decision, run cited multi-source research, and extract structure from long documents."
+      "description": "Thinking before building: work an open idea into an approved plan, stress-test a decision already on the table, run tiered multi-source research to a cited report, and extract structure from a long document."
     },
     {
       "name": "odd-job",
       "source": "./plugins/odd-job",
-      "description": "Long-running work: launch a local command under a memory cap, watch a job until it ends, and reach a rented node over ssh."
+      "description": "Work that outlives a turn: launch a local command under a memory cap with an exit line, watch a job until it ends, and reach, set up and tear down a rented node over ssh."
     },
     {
       "name": "squire",
       "source": "./plugins/squire",
-      "description": "Writing standards: code style and comment budget, diagram contract, prose voice selection, and hooks that check comments and prose on write."
+      "description": "Writing standards for code, diagrams, and prose: a code style with a comment budget, a draw.io diagram contract, a voice picked by reader and purpose with its repair command, and two hooks that check Python comments and markdown prose on every write."
     }
   ]
 }

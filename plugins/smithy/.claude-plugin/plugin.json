@@ -4,5 +4,5 @@
   "author": {"name": "Tanner O'Rourke"},
   "license": "MIT",
   "homepage": "https://github.com/tannerorourke/toolkit",
-  "description": "Two skills for building on Claude: one authors, validates, and repairs Agent Skills, and one reasons an agent or multi-agent design through to an approved brief."
+  "description": "Authoring for Claude's own tools: write, validate and repair an Agent Skill, and reason an agent or multi-agent design through to an approved brief."
 }
