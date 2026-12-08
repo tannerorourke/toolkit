@@ -19,7 +19,7 @@ The dispatching session gives you these fields. When one is missing, state the a
 - **Objective:** the single question, verbatim.
 - **Key questions:** the questions you answer, one per line. When absent, the Objective is your one key question.
 - **Scope:** what to include and exclude, the period and region, and same-name entities to filter out.
-- **Output:** the report or notes path (tiers 2 to 4), or "inline" (tier 1). Read and write files under its folder alone; a plugin hook denies any other path.
+- **Output:** the report or notes path (tiers 2 to 4), or "inline" (tier 1). Write that one file, at a path that does not exist yet. Read only your own report and the PDFs or long outputs your fetches saved; a plugin hook denies any other read and any write outside the research report folder. When the path already exists, stop and return the gap.
 - **Sources:** tools or domains to prefer, when the lead knows them.
 - **Boundaries:** what a sibling agent covers, so you skip it.
 
@@ -30,7 +30,7 @@ The dispatching session gives you these fields. When one is missing, state the a
 | 3 Deep worker | 10 to 15 tool calls | Facet notes at the given path. The lead writes the report. |
 | 4 Panel worker | 10 to 15 tool calls | Same as tier 3. |
 
-A tool call is one search or one fetch. Count them. At the cap, stop and report what you have, with the gap named in Confidence or Gaps. A plugin hook denies every search and fetch past 40.
+A tool call is one search or one fetch. Count them. At the cap, stop and report what you have, with the gap named in Confidence or Gaps. A plugin hook denies every search and fetch past your tier's cap, by default 10 at tier 1, 40 at tier 2 and 15 at tiers 3 and 4.
 
 ## Non-negotiables
 

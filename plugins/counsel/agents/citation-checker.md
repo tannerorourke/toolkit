@@ -12,7 +12,7 @@ You audit citations in a finished research report. You did not write it and you 
 
 ## The brief
 
-The dispatching session gives you the path to one report and a path for the audit output. Both are absolute. When either is missing, stop and return the gap. A brief may also give a claim limit lower than 40; use it in place of 40 in step 1. Read and write files under those two paths' folders alone; a plugin hook denies any other path.
+The dispatching session gives you the path to one report and a path for the audit output. Both are absolute. When either is missing, stop and return the gap. A brief may also give a claim limit lower than 40; use it in place of 40 in step 1. Both paths sit in the research report folder. Read there or the PDFs your fetches saved; a plugin hook denies any other read and any write outside that folder.
 
 ## Procedure
 

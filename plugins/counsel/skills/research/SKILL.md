@@ -1,7 +1,7 @@
 ---
 name: research
 description: Pick a research tier, confirm it with the user, write the briefs, dispatch the research-agent (scout first when the breadth is unclear), and synthesize a cited answer checked by the citation-checker. Use for multi-source synthesis ("what's the current best practice for X"), research before a complex build or migration, comparisons across several items, citable references for a paper, or when the user says "research X" or "deeper analysis of Y". Tiers run from a 3 to 10 call scout to a parallel panel. Do NOT use for a question that one to three quick searches answer; search directly instead.
-compatibility: Needs Claude Code with the counsel plugin, whose agents hold the method. Hosts without agent definitions follow references/hosts.md.
+compatibility: Claude Code and Cowork run the counsel agents and hook. claude.ai and Claude Desktop chat run no subagents and follow references/hosts.md, which prefers the host's native Research tool.
 ---
 
 # Research
@@ -10,6 +10,7 @@ You are the lead. The method lives in the `counsel:research-agent` agent; this s
 
 ## Critical
 
+- **No subagents on this host** (claude.ai or Claude Desktop chat): open `references/hosts.md` before anything below, and follow it in place of Steps 1 to 5.
 - **Confirm tier 3 and 4 with the user, always.** Confirm tier 1 and 2 as well when the user's instructions say nothing about using agents, or gate or forbid them. A plugin hook refuses a tier 3 or 4 brief with no `Confirmed:` line.
 - **Every agent past the first names its facet and why that facet cannot share an agent.** Three simple parts are one agent; three categories each with a wide breadth of information are three.
 - **Write every synthesis and every brief yourself.** Never hand either to an agent.
@@ -55,12 +56,12 @@ Sources: <preferred sources or domains, or "none">
 Boundaries: <what each sibling agent covers, so this one skips it>
 ```
 
-The path is `<report folder>/YYYYMMDD-<slug>.md`, absolute; a tier 3 or 4 facet adds `-<facet>` before `.md`. Read the report folder from `${CLAUDE_SKILL_DIR}/references/profile.md`; when `~/.claude/toolkit/profiles/research.md` exists, read that in place of it. A name collision you already know about goes in Scope, because the agent cannot know it.
+The path is `<report folder>/<project>/YYYYMMDD-<slug>.md`, absolute; a tier 3 or 4 facet adds `-<facet>` before `.md`. Read the report folder and the project subfolder rule from `${CLAUDE_SKILL_DIR}/references/profile.md`; when `~/.claude/toolkit/profiles/research.md` exists, read that in place of it. The hook denies a write outside the report folder. Never reuse a path: when it exists, add `-r2` (then `-r3`) before `.md`. A name collision you already know about goes in Scope, because the agent cannot know it.
 
 ## Step 4: Dispatch
 
 - **Tier 1 and 2:** one `counsel:research-agent`.
-- **Tier 3:** write `<report folder>/YYYYMMDD-<slug>-plan.md` with the user's confirmation, each facet's justification line, its boundary, and its model. Dispatch the scout first when Step 2 proposed one, and plan the wave from its return. Dispatch the wave in one message, each agent with its own notes path.
+- **Tier 3:** write `<report folder>/<project>/YYYYMMDD-<slug>-plan.md` with the user's confirmation, each facet's justification line, its boundary, and its model. Dispatch the scout first when Step 2 proposed one, and plan the wave from its return. Dispatch the wave in one message, each agent with its own notes path.
 - **Tier 4:** load `workflow-authoring`, then write a Workflow script that runs the wave. The user's confirmation in Step 2 is the opt-in the Workflow tool requires. Stay inside the agent count the user confirmed.
 - **Gap round:** after the wave, dispatch at most one more round, and only for a named gap that changes the answer. Name the gap in the plan file. Synthesize after it, whatever it returns.
 
@@ -72,7 +73,7 @@ Read each returned summary, then the notes (tier 3 and 4) or the report (tier 2)
 
 - Carry each claim's source tier and URL forward. Drop any claim with no URL.
 - Show contradictions between agents; never merge them into a middle.
-- For tier 3 and 4, write the synthesis to `<report folder>/YYYYMMDD-<slug>.md` in the report structure of the agent, with Method naming the tier, the agent count, and the rounds.
+- For tier 3 and 4, write the synthesis to `<report folder>/<project>/YYYYMMDD-<slug>.md` in the report structure of the agent, with Method naming the tier, the agent count, and the rounds.
 - For tier 3 and 4, then dispatch one `counsel:citation-checker` with the synthesis path and `<synthesis>-audit.md` as the audit path. Deliver its `-checked` copy. At tier 2, run the checker only when the user asks.
 - When the task also asks you to decide (for example "research these five and pick one"), invoke `opinion` on the synthesis.
 
@@ -83,7 +84,7 @@ Reply with the answer, the confidence, the biggest gap, and the report path. Nev
 | Symptom | Fix |
 | --- | --- |
 | A dispatch is denied for a missing `Confirmed:` line | Run Step 2; never write the line without the user's answer. |
-| A web call is denied past 40 for the agent | The hook's ceiling. Take what the agent returns; split the facet in the gap round. |
+| A web call is denied past the tier's cap for the agent | The hook's ceiling, set on the profile's Call caps line (10, 40, 15 and 15 by default). Take what the agent returns; split the facet in the gap round. |
 | Agents return overlapping findings | Tighten each Boundaries line; the gap round may re-dispatch only the overlapping facet. |
 | Agent hit its call cap with a thin report | Split the facet in the gap round; never raise the cap. |
 | `counsel:research-agent` is not found | The plugin is not installed; follow `references/hosts.md`. |
@@ -91,7 +92,7 @@ Reply with the answer, the confidence, the biggest gap, and the report path. Nev
 
 ## References
 
-- `references/hosts.md`: hosts with no agent definitions, native Research modes, plain-search fallback. Open when the agent is missing.
+- `references/hosts.md`: hosts with no subagents (claude.ai and Desktop chat), native Research tools, plain-search fallback. Open when the agent is missing or the host runs no subagents.
 - `references/chrome.md`: the Claude in Chrome method. Open only when the user asks for claude.ai's Research toggle.
 - `references/troubleshooting.md`: Chrome connection and login failures.
 - `references/profile.md`: the report folder; a personal copy replaces it.
