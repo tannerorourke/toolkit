@@ -1,6 +1,7 @@
 ---
 name: make-task-reminder
-description: Capture something the user wants to remember, buy, schedule, or try later (a reminder, an errand, an appointment, a question or idea for a project) as one line in the thought ledger, without derailing the current task. Use whenever the user says "remind me", "don't let me forget", "I should", "later", "when I get home", "next time I", "add to my list", "we're out of", "schedule", "idea for", or otherwise voices a to-do, an intention, or a future event in passing. Also invoked directly as /make-task-reminder <text>; with no text it lists the open items.
+description: Capture something the user wants to remember, buy, schedule, or try later (a reminder, an errand, an appointment, a question or idea for a project) as one line in the thought ledger, without derailing the current task. Use whenever the user says "remind me", "don't let me forget", "I should", "later", "when I get home", "next time I", "add to my list", "we're out of", "schedule", "idea for", or otherwise voices a to-do, an intention, or a future event in passing. Also invoked directly as /make-task-reminder with the text to capture; with no text it lists the open items.
+argument-hint: "[text to capture]"
 ---
 
 # make-task-reminder
