@@ -10,6 +10,8 @@ Skill: invoke `design:design-critique` on each artboard or draft file the brief 
 
 If that skill is absent, apply the rubric below alone.
 
+Read each image the brief names before its source. A finding about layout, overflow, overlap, truncation, or contrast rests on what the image shows.
+
 ## Rubric
 
 | Check | Fails when | Severity |

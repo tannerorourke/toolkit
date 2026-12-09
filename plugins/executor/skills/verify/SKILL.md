@@ -15,14 +15,15 @@ The implementer's `status` is a claim. The gate settles what a command or a path
    - `blocked`: follow the brief skill's blocked step. Stop here.
    - `fail`: stop. Report each clause whose `result` is `fail` to the human, with its command, exit code, and `output_tail`, or the `return_errors` if the return block was invalid. Never dispatch the verifier on a failed gate.
    - `pass`: continue.
-4. Render the verifier brief and dispatch `executor:verifier` with it as the whole prompt:
+4. When the deliverable is something a person looks at, collect the images the implementer listed as artifacts. If it listed none, render the deliverable yourself with any browser or renderer installed on the machine, one image per state, and name the images in the verifier's prompt after the brief.
+5. Render the verifier brief and dispatch `executor:verifier` with it as the whole prompt:
 
 ```
 python3 ${CLAUDE_PLUGIN_ROOT}/scripts/brief.py --verifier <gate file>
 ```
 
-5. Check the verifier's json block against the schema in its brief. A missing or invalid block is a failed delegation: re-dispatch.
-6. Present both to the human: the gate's per clause results and the verifier's `status` and `deviations`. The human approves or rejects. Never mark a checkpoint complete, commit, or start the next checkpoint on your own verdict.
+6. Check the verifier's json block against the schema in its brief. A missing or invalid block is a failed delegation: re-dispatch.
+7. Present both to the human: the gate's per clause results and the verifier's `status` and `deviations`. The human approves or rejects. Never mark a checkpoint complete, commit, or start the next checkpoint on your own verdict.
 
 ## Rules
 
