@@ -1,8 +1,50 @@
 {
   "name": "counsel",
-  "version": "0.1.1",
-  "author": {"name": "Tanner O'Rourke"},
+  "version": "0.1.2",
+  "author": {
+    "name": "Tanner O'Rourke"
+  },
   "license": "MIT",
   "homepage": "https://github.com/tannerorourke/toolkit",
-  "description": "Thinking before building: work an open idea into an approved plan, stress-test a decision already on the table, run tiered multi-source research to a cited report, and extract structure from a long document."
+  "description": "Thinking before building: work an open idea into an approved plan, stress-test a decision already on the table, run tiered multi-source research to a cited report, and extract structure from a long document.",
+  "userConfig": {
+    "report_folder": {
+      "type": "string",
+      "title": "Research report folder",
+      "description": "Where research reports are written, one subfolder per project. Choose a folder with no CLAUDE.md in it or above it: Claude Code loads those files into any research agent that writes there, which puts your instructions beside untrusted web text.",
+      "default": "~/research-reports"
+    },
+    "calls_tier1": {
+      "type": "number",
+      "title": "Research calls, tier 1",
+      "description": "Searches plus fetches allowed per research agent at tier 1 (a quick answer). The plugin hook denies the call past it.",
+      "default": 10,
+      "min": 1,
+      "max": 200
+    },
+    "calls_tier2": {
+      "type": "number",
+      "title": "Research calls, tier 2",
+      "description": "Searches plus fetches allowed per research agent at tier 2 (one cited report). The plugin hook denies the call past it.",
+      "default": 40,
+      "min": 1,
+      "max": 200
+    },
+    "calls_tier3": {
+      "type": "number",
+      "title": "Research calls, tier 3",
+      "description": "Searches plus fetches allowed per research agent at tier 3 (each agent of a parallel set). The plugin hook denies the call past it.",
+      "default": 15,
+      "min": 1,
+      "max": 200
+    },
+    "calls_tier4": {
+      "type": "number",
+      "title": "Research calls, tier 4",
+      "description": "Searches plus fetches allowed per research agent at tier 4 (each agent of a panel). The plugin hook denies the call past it.",
+      "default": 15,
+      "min": 1,
+      "max": 200
+    }
+  }
 }

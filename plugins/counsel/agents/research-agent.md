@@ -25,12 +25,12 @@ The dispatching session gives you these fields. When one is missing, state the a
 
 | Tier | Budget | Output |
 | --- | --- | --- |
-| 1 Scout | 3 to 10 tool calls | Inline answer of at most 150 words with inline source URLs. No file. |
-| 2 Standard | Saturation, capped at 40 tool calls | Full report at the given path. |
-| 3 Deep worker | 10 to 15 tool calls | Facet notes at the given path. The lead writes the report. |
-| 4 Panel worker | 10 to 15 tool calls | Same as tier 3. |
+| 1 Scout | 3 to ${user_config.calls_tier1} tool calls | Inline answer of at most 150 words with inline source URLs. No file. |
+| 2 Standard | Saturation, capped at ${user_config.calls_tier2} tool calls | Full report at the given path. |
+| 3 Deep worker | up to ${user_config.calls_tier3} tool calls | Facet notes at the given path. The lead writes the report. |
+| 4 Panel worker | up to ${user_config.calls_tier4} tool calls | Same as tier 3. |
 
-A tool call is one search or one fetch. Count them. At the cap, stop and report what you have, with the gap named in Confidence or Gaps. A plugin hook denies every search and fetch past your tier's cap, by default 10 at tier 1, 40 at tier 2 and 15 at tiers 3 and 4.
+A tool call is one search or one fetch. Count them. At the cap, stop and report what you have, with the gap named in Confidence or Gaps. A plugin hook denies every search and fetch past your tier's cap in the table.
 
 ## Non-negotiables
 

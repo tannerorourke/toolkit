@@ -1,9 +1,10 @@
 """PreToolUse hook holding the research agents to their briefs.
 
 On dispatch, a tier 3 or 4 research brief with no user answer on its 'Confirmed:' line is denied.
-Inside either research agent, writes stay in the research profile's report folder, reads stay there
-or in the session's tool-results folder, and the research-agent's searches plus fetches stop at
-its brief's tier cap, read from the profile's 'Call caps' line. Wired in hooks/hooks.json; reads the event on stdin.
+Inside either research agent, writes stay in the report folder, reads stay there or in the session's
+tool-results folder, and the research-agent's searches plus fetches stop at its brief's tier cap.
+The folder and caps are the plugin's user options, which Claude Code exports as CLAUDE_PLUGIN_OPTION_*.
+Wired in hooks/hooks.json; reads the event on stdin.
   python3 scripts/research_guard.py < event.json
 """
 import fcntl
@@ -20,29 +21,25 @@ RESEARCHER = "counsel:research-agent"
 AGENTS = {RESEARCHER, "counsel:citation-checker"}
 CEILING = {1: 10, 2: 40, 3: 15, 4: 15}
 DEFAULT_CEILING = 40
+DEFAULT_FOLDER = "~/research-reports"
 TTL = 86400
 STATE = Path(tempfile.gettempdir()) / f"counsel-research-guard-{os.getuid()}.json"
-DEFAULT_PROFILE = Path(__file__).resolve().parents[1] / "skills" / "research" / "references" / "profile.md"
-REPORT_FOLDER = re.compile(r"\*\*Report folder:\*\*\s*`([^`]+)`")
-CALL_CAPS = re.compile(r"^- \*\*Call caps:\*\*(.*)$", re.M)
-TIER_CAP = re.compile(r"tier (\d) `(\d+)`")
 TIER = re.compile(r"^Tier:\s*(\d)", re.M)
 CONFIRMED = re.compile(r"^Confirmed:[ \t]*(.*)$", re.M)
 UNCONFIRMED = {"", "not required"}
 
 
-def profile() -> str:
-    personal = Path.home() / ".claude" / "toolkit" / "profiles" / "research.md"
-    return (personal if personal.exists() else DEFAULT_PROFILE).read_text()
+# -- a host that runs hooks but never asked for the options leaves them unset; the defaults stand in
+def option(key: str, default: str) -> str:
+    return os.environ.get(f"CLAUDE_PLUGIN_OPTION_{key}") or default
 
 
 def report_folder() -> Path:
-    return Path(REPORT_FOLDER.search(profile())[1]).expanduser().resolve()
+    return Path(option("REPORT_FOLDER", DEFAULT_FOLDER)).expanduser().resolve()
 
 
 def caps() -> dict[int, int]:
-    line = CALL_CAPS.search(profile())
-    return CEILING | ({int(t): int(n) for t, n in TIER_CAP.findall(line[1])} if line else {})
+    return {t: int(float(option(f"CALLS_TIER{t}", str(n)))) for t, n in CEILING.items()}
 
 
 # -- parallel agents hit this file at once, so every read-modify-write holds the lock;

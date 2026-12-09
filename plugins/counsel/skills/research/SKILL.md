@@ -23,10 +23,10 @@ Pick the tier the request needs. When unsure between two, drop down one tier, ne
 
 | Tier | Take it when | Shape | Budget per agent |
 | --- | --- | --- | --- |
-| 1 Scout | A fact, or quick orientation on a topic | 1 agent, inline answer, no file | 3 to 10 calls |
-| 2 Standard | One question, however many parts, that one agent can cover | 1 agent, full report | Saturation, capped at 40 calls |
-| 3 Deep | 2 to 5 facets, each broad enough to fill an agent's budget alone | A scout when the breadth is unclear, then a wave of 2 to 5 agents, your synthesis, one citation-checker on it | 10 to 15 calls |
-| 4 Panel | More than 5 such facets, and the user asked to go wide | Same as tier 3, the wave run as a Workflow script | 10 to 15 calls |
+| 1 Scout | A fact, or quick orientation on a topic | 1 agent, inline answer, no file | 3 to ${user_config.calls_tier1} calls |
+| 2 Standard | One question, however many parts, that one agent can cover | 1 agent, full report | Saturation, capped at ${user_config.calls_tier2} calls |
+| 3 Deep | 2 to 5 facets, each broad enough to fill an agent's budget alone | A scout when the breadth is unclear, then a wave of 2 to 5 agents, your synthesis, one citation-checker on it | up to ${user_config.calls_tier3} calls |
+| 4 Panel | More than 5 such facets, and the user asked to go wide | Same as tier 3, the wave run as a Workflow script | up to ${user_config.calls_tier4} calls |
 
 Size the work, not the list. Estimate how much reading each part needs, and put parts that fit inside one agent's budget into one agent, however many parts the request lists. A part earns its own agent only when its breadth alone would fill a budget. Agents on different facets may read the same source.
 
@@ -56,7 +56,7 @@ Sources: <preferred sources or domains, or "none">
 Boundaries: <what each sibling agent covers, so this one skips it>
 ```
 
-The path is `<report folder>/<project>/YYYYMMDD-<slug>.md`, absolute; a tier 3 or 4 facet adds `-<facet>` before `.md`. Read the report folder and the project subfolder rule from `${CLAUDE_SKILL_DIR}/references/profile.md`; when `~/.claude/toolkit/profiles/research.md` exists, read that in place of it. The hook denies a write outside the report folder. Never reuse a path: when it exists, add `-r2` (then `-r3`) before `.md`. A name collision you already know about goes in Scope, because the agent cannot know it.
+The path is `<report folder>/<project>/YYYYMMDD-<slug>.md`, absolute; a tier 3 or 4 facet adds `-<facet>` before `.md`. The report folder is `${user_config.report_folder}`, a plugin option the user sets (`~/research-reports` when it shows unsubstituted); `<project>` is the top folder name of the git repository the session works in, or `general` outside one. The hook denies a write outside the report folder. Never reuse a path: when it exists, add `-r2` (then `-r3`) before `.md`. A name collision you already know about goes in Scope, because the agent cannot know it.
 
 ## Step 4: Dispatch
 
@@ -84,7 +84,7 @@ Reply with the answer, the confidence, the biggest gap, and the report path. Nev
 | Symptom | Fix |
 | --- | --- |
 | A dispatch is denied for a missing `Confirmed:` line | Run Step 2; never write the line without the user's answer. |
-| A web call is denied past the tier's cap for the agent | The hook's ceiling, set on the profile's Call caps line (10, 40, 15 and 15 by default). Take what the agent returns; split the facet in the gap round. |
+| A web call is denied past the tier's cap for the agent | The hook's ceiling, a plugin option per tier (10, 40, 15 and 15 by default; `/config` changes it). Take what the agent returns; split the facet in the gap round. |
 | Agents return overlapping findings | Tighten each Boundaries line; the gap round may re-dispatch only the overlapping facet. |
 | Agent hit its call cap with a thin report | Split the facet in the gap round; never raise the cap. |
 | `counsel:research-agent` is not found | The plugin is not installed; follow `references/hosts.md`. |
@@ -95,7 +95,6 @@ Reply with the answer, the confidence, the biggest gap, and the report path. Nev
 - `references/hosts.md`: hosts with no subagents (claude.ai and Desktop chat), native Research tools, plain-search fallback. Open when the agent is missing or the host runs no subagents.
 - `references/chrome.md`: the Claude in Chrome method. Open only when the user asks for claude.ai's Research toggle.
 - `references/troubleshooting.md`: Chrome connection and login failures.
-- `references/profile.md`: the report folder; a personal copy replaces it.
 
 ## See Also
 

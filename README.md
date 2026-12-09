@@ -77,7 +77,9 @@ Two more keys belong to `squire`, with defaults in `plugins/squire/profile.examp
 | `comment_check_roots` | `[]`   | folders whose Python files the comment hook checks; an empty list checks every path                                        |
 | `voice_pack`          | `null` | a folder holding your own writing excerpts, surfaces and path globs for `use-voice`, read before the plugin's blank ones |
 
-A plugin update replaces every file inside the plugin, so nothing personal is kept there. Seven skills read a `references/profile.md` for values that differ by person or machine (where plans live, the memory cap, where draw.io is installed). Put your own copy at `~/.claude/toolkit/profiles/<skill>.md` and the skill reads it in place of the shipped one. The skills are `create-skill`, `brainstorm`, `research`, `summarize-doc`, `run-wsl`, `ssh` and `diagram-style`.
+A plugin update replaces every file inside the plugin, so nothing personal is kept there. Six skills read a `references/profile.md` for values that differ by person or machine (where plans live, the memory cap, where draw.io is installed). Put your own copy at `~/.claude/toolkit/profiles/<skill>.md` and the skill reads it in place of the shipped one. The skills are `create-skill`, `brainstorm`, `summarize-doc`, `run-wsl`, `ssh` and `diagram-style`.
+
+`research` takes its settings as plugin options instead: Claude Code asks for them when `counsel` is enabled, and `/config` changes them later. They are the report folder (`~/research-reports` by default, one subfolder per project) and the search-and-fetch cap per tier (10, 40, 15 and 15). Pick a report folder with no `CLAUDE.md` in it or above it, because Claude Code loads those files into any research agent that writes there, beside the untrusted web text it reads.
 
 `use-voice` ships with blank anchors: it drafts from its rules until you give it passages of your own writing. `plugins/squire/skills/use-voice/routing.md` shows how to lay out a voice pack.
 
