@@ -1,8 +1,24 @@
 {
   "name": "odd-job",
-  "version": "0.1.0",
-  "author": {"name": "Tanner O'Rourke"},
+  "version": "0.1.1",
+  "author": {
+    "name": "Tanner O'Rourke"
+  },
   "license": "MIT",
   "homepage": "https://github.com/tannerorourke/toolkit",
-  "description": "Work that outlives a turn: launch a local command under a memory cap with an exit line, watch a job until it ends, and reach, set up and tear down a rented node over ssh."
+  "description": "Work that outlives a turn: launch a local command under a memory cap with an exit line, watch a job until it ends, and reach, set up and tear down a rented node over ssh.",
+  "userConfig": {
+    "memory_cap": {
+      "type": "string",
+      "title": "Memory cap per local job",
+      "description": "MemoryMax for a capped local run: a size such as 18G, or a percentage of physical memory. Keep it safely under the VM's total, since a ceiling hit can kill the whole VM.",
+      "default": "75%"
+    },
+    "job_swap": {
+      "type": "string",
+      "title": "Swap per local job",
+      "description": "MemorySwapMax for a capped local run. Keep it a small share of the swap pool so a runaway job dies promptly instead of thrashing.",
+      "default": "2G"
+    }
+  }
 }

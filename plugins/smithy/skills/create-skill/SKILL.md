@@ -27,8 +27,26 @@ A skill is a folder that teaches a repeatable workflow once instead of re-explai
 | Global, this machine | `~/.claude/skills/<name>/` |
 | Project-local | `<project>/.claude/skills/<name>/` |
 | Claude.ai | zip the folder, upload under Settings > Capabilities > Skills |
+| Plugin | `<plugin>/skills/<name>/`, on every surface that installs the plugin |
 
-Default to global for anything that spans projects (writing standards, research method, document contracts) and project-local for anything that encodes one repository's structure. A project-local skill ships with its repository, so it never references a path or a record outside that repository. Read `references/profile.md` for this user's locations and barriers; when `~/.claude/toolkit/profiles/create-skill.md` exists, read it in place of that file.
+Default to global for anything that spans projects (writing standards, research method, document contracts) and project-local for anything that encodes one repository's structure. A project-local skill ships with its repository, so it never references a path or a record outside that repository. A global or plugin skill references nothing outside its own folder except what the user's instructions name.
+
+### Surfaces and personal values
+
+Build for every surface unless the request names one. Surfaces differ in what they run:
+
+| Surface | Runs |
+| --- | --- |
+| Claude Code | skills, agents, hooks, scripts, local MCP servers, plugin options |
+| Cowork | skills, agents, hooks, and local MCP servers in a session on the user's computer; plugin options undocumented |
+| claude.ai and Claude Desktop chat | skills, commands and remote MCP connectors; agents, hooks and local servers are skipped; plugin options undocumented |
+
+Never put a personal value in a shipped file, since an update replaces it. Place each by who reads it:
+
+- **A location or convention** (where plans or figures go): defer to the user's instructions, which reach every surface, and state the default for when they say nothing.
+- **A plain value a hook or script reads** (a cap, a folder a hook fences): a plugin option, `userConfig` in `plugin.json`. Skill and agent text read it through the `user_config` substitution, hooks through `CLAUDE_PLUGIN_OPTION_<KEY>`. Give it a default that works untouched and name that default in the skill for hosts that leave it unsubstituted. Claude Code asks for every option when the plugin is enabled, so keep them few.
+- **A fact about the machine** (an install path): detect it, with an environment variable to override.
+- **Structured state a script keeps** (maps, lists, records): a file under `~/.claude/`, which only Claude Code reaches.
 
 ## Step 0: confirm a skill is the right primitive
 
@@ -83,7 +101,7 @@ description: What it does. Use when the user asks to [specific phrases].
 ---
 ```
 
-Optional fields: `license` (open source), `compatibility` (environment requirements, 1 to 500 chars), `allowed-tools` (restrict tool access), `metadata` (any custom keys; `author`, `version`, `source` are useful).
+Optional fields: `disable-model-invocation: true` (a skill only the user invokes), `license` (open source), `compatibility` (environment requirements, 1 to 500 chars), `allowed-tools` (restrict tool access), `metadata` (any custom keys; `author`, `version`, `source` are useful).
 
 **The description is the whole trigger contract.** Structure it as *what it does* + *when to use it* + *key capabilities*, under 1024 characters, using phrases the user would actually type. Name file types, tool names, and proper nouns; technical keywords carry most of the matching weight.
 
@@ -160,7 +178,7 @@ Cheap diagnostic with no test set: in a fresh session ask *"When would you use t
 
 ## Step 7: register and iterate
 
-After the skill is written, add its trigger to the relevant skills table so it is discoverable to a human reader as well as to the model. `references/profile.md` names where that table lives for this user.
+After the skill is written, add its trigger to the skills table the user's instructions keep, so it is discoverable to a human reader as well as to the model. With no table, skip this.
 
 Skills are living documents. Signals and their fixes:
 

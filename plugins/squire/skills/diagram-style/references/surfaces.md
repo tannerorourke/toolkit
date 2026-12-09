@@ -82,6 +82,14 @@ Give the user `diagram.mmd` and the paste path: draw.io, Arrange > Insert > Merm
 
 Mermaid has no icon support and no colour legend beyond `classDef`; say so when the spec carries icons.
 
+## Setup
+
+Detect what this machine has rather than asking: `claude plugin list` shows the `drawio@drawio` plugin, `~/.claude/skills/drawio-skill/` holds the vendored drawio-skill that route D needs, and the session's tools show the draw.io connector.
+
+- **draw.io CLI:** draw.io Desktop, wherever it is installed. `scripts/drawio` finds an install on `PATH`, the macOS app, or a Windows install seen from WSL; set `DRAWIO_CMD` to any other path. On Windows the per-user install from `winget install JGraph.Draw --source winget` works from WSL. The Microsoft Store build does not: its exe under `WindowsApps` returns `Permission denied` and registers no command alias.
+- **Graphviz:** `dot` on `PATH` (`sudo apt install graphviz` on Debian or Ubuntu), used by route D and the vendor's `autolayout.py`.
+- **Mermaid renderer:** `npx -y @mermaid-js/mermaid-cli@11.4.2 -i figure.mmd -o figure.svg -c config.json -p puppeteer.json`. When the Chrome that puppeteer downloads closes every page and the run times out, point `puppeteer.json` at a working build: `{"pipe": true, "executablePath": "<path to chrome>"}`. `"htmlLabels": false` at the top level of the `-c` config, not only under `flowchart`, gives plain `<text>` labels, which an `<img>`-embedded SVG needs. Pass: the SVG contains no `foreignObject`.
+
 ## What never happens on any route
 
 - An SVG or PNG as the only deliverable.

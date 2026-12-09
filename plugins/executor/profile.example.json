@@ -2,8 +2,6 @@
   "schema_version": 1,
   "traces_dir": "~/.claude/toolkit/traces",
   "thoughts_ledger": "~/notes/Reminders.md",
-  "thoughts_inbox": "~/notes/inbox.md",
-  "engine_url": null,
   "test_commands": [
     "pytest",
     "python -m pytest",

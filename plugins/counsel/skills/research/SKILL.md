@@ -56,7 +56,7 @@ Sources: <preferred sources or domains, or "none">
 Boundaries: <what each sibling agent covers, so this one skips it>
 ```
 
-The path is `<report folder>/<project>/YYYYMMDD-<slug>.md`, absolute; a tier 3 or 4 facet adds `-<facet>` before `.md`. The report folder is `${user_config.report_folder}`, a plugin option the user sets (`~/research-reports` when it shows unsubstituted); `<project>` is the top folder name of the git repository the session works in, or `general` outside one. The hook denies a write outside the report folder. Never reuse a path: when it exists, add `-r2` (then `-r3`) before `.md`. A name collision you already know about goes in Scope, because the agent cannot know it.
+The path is `<report folder>/<project>/YYYYMMDD-<slug>.md`, absolute; a tier 3 or 4 facet adds `-<facet>` before `.md`. The report folder is `${user_config.report_folder}`, a plugin option the user sets (`~/research-reports` when it shows unsubstituted); `<project>` is the top folder name of the git repository the session works in, or `general` outside one. When the user's instructions name a different research folder, ask the user to set the option to it in `/config` before dispatching, since the hook fences to the option. The hook denies a write outside the report folder. Never reuse a path: when it exists, add `-r2` (then `-r3`) before `.md`. A name collision you already know about goes in Scope, because the agent cannot know it.
 
 ## Step 4: Dispatch
 

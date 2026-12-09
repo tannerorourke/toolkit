@@ -1,12 +1,12 @@
 {
   "name": "counsel",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "author": {
     "name": "Tanner O'Rourke"
   },
   "license": "MIT",
   "homepage": "https://github.com/tannerorourke/toolkit",
-  "description": "Thinking before building: work an open idea into an approved plan, stress-test a decision already on the table, run tiered multi-source research to a cited report, and extract structure from a long document.",
+  "description": "Thinking before building: work an open idea into an approved plan, stress-test a decision already on the table, and run tiered multi-source research to a cited report.",
   "userConfig": {
     "report_folder": {
       "type": "string",

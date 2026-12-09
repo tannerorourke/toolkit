@@ -7,7 +7,7 @@ Claude Code plugins I work with every day. Grouped by subject-matter area to hel
 | `executor` | Five skills that take a plan from a written contract to a checked result, and five agents to hand the work to. Its hooks run the gate each time an implementer stops, keep the read-only agents to read-only shell commands, and list parked ideas when a session starts.                           |
 | `guild`    | One skill `practices` that routes a kind of work to a 'pack' of files describing pack files that govern it: the experience rules every project passes, a design procedure with rules for five media (gui, conversation, output, voice, api), and four review lenses for the critic (brief, code, design, accessibility). |
 | `squire` | Four skills for writing: `write-code` (code style and a comment budget), `diagram-style` (a content contract for draw.io diagrams), `use-voice` (picks a voice for any prose by reader and purpose) and `blame-voice` (repairs a voice rule after a draft I reverted). Two hooks check every write: one blocks Python comments past the budget, the other blocks a short list of mechanical prose faults in markdown. |
-| `counsel` | Four skills for thinking before building: `brainstorm` (an open idea to an approved plan file), `opinion` (an adversarial read of a plan already on the table), `research` (tiered multi-source research to a cited report, with a research agent and a citation checker) and `summarize-doc` (structured extraction from a long document). |
+| `counsel` | Three skills for thinking before building: `brainstorm` (an open idea to an approved plan file), `opinion` (an adversarial read of a plan already on the table) and `research` (tiered multi-source research to a cited report, with a research agent and a citation checker). |
 | `smithy` | Making the tools themselves: `create-skill` (write, validate and repair an Agent Skill) and `create-agent` (reason an agent design through to a brief before building it). |
 | `odd-job` | Three skills for running claude in non-standard situations. `run-wsl` helps run memory-heavy ops safely in Windows or Linux/WSL, `monitor-proc` instructs claude to how to monitor an event (code finishing, status updating, etc) through an agent running heartbeats. `ssh` gives Claude instructions to operate in a remote system via explicit user-given credentials. Created with ML workloads in mind. |
 
@@ -63,7 +63,7 @@ None of them can spawn another agent.
 
 ## Profile
 
-The profile holds machine-specific values: the trace directory, the thought ledger, the test commands a verifier may run, the brief's token budget, a model per agent role that overrides the table above, and `engine_url`, a reserved key for a memory service's address that no script reads (`null` by default). The real copy lives at `~/.claude/toolkit/profile.json`; set `TOOLKIT_PROFILE` to use another path. Any missing key falls back to `plugins/executor/profile.example.json`.
+The profile holds machine-specific values: the trace directory, the thought ledger, the test commands a verifier may run, the brief's token budget, and a model per agent role that overrides the table above. The real copy lives at `~/.claude/toolkit/profile.json`; set `TOOLKIT_PROFILE` to use another path. Any missing key falls back to `plugins/executor/profile.example.json`.
 
 ```
 python3 plugins/executor/scripts/toolkit_profile.py            # whole resolved profile
@@ -77,9 +77,11 @@ Two more keys belong to `squire`, with defaults in `plugins/squire/profile.examp
 | `comment_check_roots` | `[]`   | folders whose Python files the comment hook checks; an empty list checks every path                                        |
 | `voice_pack`          | `null` | a folder holding your own writing excerpts, surfaces and path globs for `use-voice`, read before the plugin's blank ones |
 
-A plugin update replaces every file inside the plugin, so nothing personal is kept there. Six skills read a `references/profile.md` for values that differ by person or machine (where plans live, the memory cap, where draw.io is installed). Put your own copy at `~/.claude/toolkit/profiles/<skill>.md` and the skill reads it in place of the shipped one. The skills are `create-skill`, `brainstorm`, `summarize-doc`, `run-wsl`, `ssh` and `diagram-style`.
+A plugin update replaces every file inside the plugin, so nothing personal is kept there. Personal values come from three places:
 
-`research` takes its settings as plugin options instead: Claude Code asks for them when `counsel` is enabled, and `/config` changes them later. They are the report folder (`~/research-reports` by default, one subfolder per project) and the search-and-fetch cap per tier (10, 40, 15 and 15). Pick a report folder with no `CLAUDE.md` in it or above it, because Claude Code loads those files into any research agent that writes there, beside the untrusted web text it reads.
+- **Your own instructions.** A skill that needs a location or a convention, such as where plans go, follows your `CLAUDE.md` (or your instructions on claude.ai) and falls back to a stated default.
+- **Plugin options.** Claude Code asks for these when a plugin is enabled, and `/config` changes them later. `counsel` takes the research report folder (`~/research-reports` by default, one subfolder per project) and the search-and-fetch cap per research tier (10, 40, 15 and 15). Pick a report folder with no `CLAUDE.md` in it or above it, because Claude Code loads those files into any research agent that writes there, beside the untrusted web text it reads. `odd-job` takes the memory cap for a local run (`75%` of physical memory) and its swap share (`2G`).
+- **The JSON profile.** `executor` and `squire` scripts and hooks read structured values from `~/.claude/toolkit/profile.json`, described under Profile above. Facts about the machine, such as where draw.io is installed, are detected, with an environment variable to override.
 
 `use-voice` ships with blank anchors: it drafts from its rules until you give it passages of your own writing. `plugins/squire/skills/use-voice/routing.md` shows how to lay out a voice pack.
 

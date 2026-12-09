@@ -64,6 +64,8 @@ Read the saved `.drawio` and patch the cells the request names. Keep every coord
 
 ### Step 6: export
 
+Save figures where the user's instructions or the project's docs say. With neither, a repository figure goes under `docs/figures/` and a figure for a note goes in a `figures/` folder beside the note; keep the spec and the `.drawio` next to each export.
+
 Drafts for review and final exports take different flags:
 
 ```bash
@@ -116,7 +118,6 @@ Fix: revert to the user's file, patch cells individually, use connector routing 
 
 - `references/spec-format.md`: the spec JSON fields, limits and an example; open when writing a spec.
 - `references/shapes.md`: draw.io style strings per node type, the palette, container, edge and legend conventions, default sizes; open when writing XML.
-- `references/surfaces.md`: exact tool arguments and CLI commands per route, export flags, the route D commands; open at Step 2.
-- `references/profile.md`: install paths and figure locations for one machine; open when a command needs a machine-specific path. When `~/.claude/toolkit/profiles/diagram-style.md` exists, read it in place of that file.
+- `references/surfaces.md`: exact tool arguments and CLI commands per route, export flags, the route D commands, and setup for the CLI, Graphviz and Mermaid; open at Step 2 or when a tool is missing.
 - `scripts/drawio`: the draw.io CLI resolver; run `scripts/drawio --version` to confirm it finds an install.
 - `assets/example-retrieval.drawio` and `assets/example-retrieval.spec.json`: a figure that passes both scripts; open as the style reference.

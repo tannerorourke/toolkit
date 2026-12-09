@@ -42,7 +42,7 @@ One line per check, `OK` or `FAIL` with the fix, then the public key line. What 
 | `Host ALIAS` block exists with `HostName`, `User`, `IdentityFile` | the user writes the block; `ForwardAgent yes` for git over the agent, `ServerAliveInterval 30`, optional `LocalForward` for TensorBoard |
 | key and `.pub` exist | the printed `ssh-keygen` |
 | passphrase key: agent holds it | `ssh-add KEY` in a real terminal, once per boot; a login script that loads keys into the agent (a `keychain` line in `~/.bashrc`, for one) never loads a node key |
-| `~/.config/gpu-shell/ALIAS.env` exists, mode 600 | optional; the user writes `export NAME=value` lines there, or a project generator does (`references/profile.md` names a generator) |
+| `~/.config/gpu-shell/ALIAS.env` exists, mode 600 | optional; the user writes `export NAME=value` lines there, or a project script builds it from the user's secret store; the directory keeps the name `gpu-shell`, as does `~/.gpu-shell/` on the node |
 
 The public line at the end goes to the provider once (Lambda: the SSH Keys page, then chosen at launch). With that done, every new instance trusts the key at boot and there is nothing to paste on the node.
 
@@ -92,8 +92,6 @@ Tasks can vary. Complete as normal. Below are specific instructions for common t
 
 Clone the repository under discussion and follow its own install instructions; the skill carries none. Check what the user already did before redoing it: `ssh ALIAS 'cd REPO && git log --oneline -1 && git status -sb'`. `ForwardAgent` lets the clone use the user's GitHub key from the same agent; a `Permission denied` on clone is the same `ssh-add` fix as Step 1.
 
-When `~/.claude/toolkit/profiles/ssh.md` exists, read it in place of `references/profile.md`.
-
 Typical shape:
 
 ```bash
@@ -103,7 +101,7 @@ ssh ALIAS 'cd REPO && git checkout BRANCH && INSTALL COMMANDS && python -c "impo
 
 Pass condition: the project's own smoke test, run with `~/.sidecar_env` sourced.
 
-Conventions for this step are in `references/profile.md`.
+The install line and the per-run commands live in the project's own docs or runbook, never in this skill. Read those first.
 
 ### Launching under tmux
 
@@ -125,7 +123,7 @@ Once launched, hand the job to the `monitor-proc` skill before leaving it.
 Before the user terminates the node, check on the below, in order:
 
 1. **Outputs are off the node.** Look for the project's cloud sync step (the bucket and the push command are likely named in its runbook) and confirm it ran; otherwise perform/instruct to run. 
-  - Conventions for this step are in `references/profile.md`.
+  - Data goes to the bucket the project's docs name, usually through repo-written code or `rsync`, and comes back to local from the bucket, never straight from the node.
 2. **Check for code changes** `ssh ALIAS 'cd REPO && git status --short'`. Suggest resolution if any exist.
 3. **Check no task remains.** `ssh ALIAS 'tmux ls'` shows nothing running that anyone still wants.
 4. **Disarm.** `TaskStop` every watch and `CronDelete` the fail-safe cron (`CronList` shows it).

@@ -37,7 +37,7 @@ Ask only what changes the plan and no file or search answers, in one plain-text 
 
 One file holds the brainstorm record and becomes the plan. Create it when the first decision lands.
 
-Read `${CLAUDE_SKILL_DIR}/references/profile.md` for where plan files live; when `~/.claude/toolkit/profiles/brainstorm.md` exists, read it in place of that file.
+Write it where the user's instructions say plans go. When they say nothing, use `plans/<intent>.md` at the project root, or `~/.claude/plans/<intent>.md` before a project exists, and copy it into the project once one does.
 
 - Never a second document, a research-report folder, or a notes vault.
 
@@ -50,14 +50,14 @@ Sections, in order: Goal; Wants (the user's words, each traced into the plan); D
 | Need | Skill |
 | --- | --- |
 | A fact needing over three searches | `research`, in the background |
-| Where a project stands | the project-overview skill the profile names |
+| Where a project stands | the user's project-overview skill, when one is installed |
 | A third opinion on a contested or costly choice | `opinion` |
 | A picture of the options or design | `squire:diagram-style` |
 | Who uses it and how, before any plan is approved: the experience core | `guild:practices` |
 | Checkpoints | `executor:contract` |
 | Work for an agent | `executor:brief` |
-| The idea becomes a project | the project-scaffolding skill the profile names |
-| Cards. A board is the plan: never re-plan it | the board skill the profile names |
+| The idea becomes a project | the user's project-scaffolding skill, when one is installed |
+| Cards. A board is the plan: never re-plan it | the user's board skill, when one is installed |
 | An idea for later | `executor:make-task-reminder` |
 
 ## Ways out
@@ -70,7 +70,7 @@ Sections, in order: Goal; Wants (the user's words, each traced into the plan); D
 
 **The user says "just do it".** Do it. The opt-out ends the questions and leaves any unseen plan unapproved.
 
-**The session is in plan mode.** The plan-mode file is the plan file. Copy it to the plan location in the profile after approval.
+**The session is in plan mode.** The plan-mode file is the plan file. Copy it to the plan location after approval.
 
 **Context was compacted.** Re-read the plan file before replying. Its record outranks your memory.
 
