@@ -71,9 +71,9 @@ An agent that reports a failing tool or a hit call cap has reported a real gap. 
 
 Read each returned summary, then the notes (tier 3 and 4) or the report (tier 2). Answer the original question from them yourself.
 
-- Carry each claim's source tier and URL forward. Drop any claim with no URL.
+- Cite each claim to the URL its notes give for it, never to a nearby source on the same topic, and carry its tier and any read-status mark (search snippet, abstract only, not opened) forward. State a source's example as an example, never as its rule. Drop any claim with no URL.
 - Show contradictions between agents; never merge them into a middle.
-- For tier 3 and 4, write the synthesis to `<report folder>/<project>/YYYYMMDD-<slug>.md` in the report structure of the agent, with Method naming the tier, the agent count, and the rounds.
+- For tier 3 and 4, write the synthesis to `<report folder>/<project>/YYYYMMDD-<slug>.md` in the report structure of the agent, Confidence section included, with Method naming the tier, the agent count, and the rounds.
 - For tier 3 and 4, then dispatch one `counsel:citation-checker` with the synthesis path and `<synthesis>-audit.md` as the audit path. Deliver its `-checked` copy. At tier 2, run the checker only when the user asks.
 - When the task also asks you to decide (for example "research these five and pick one"), invoke `opinion` on the synthesis.
 
