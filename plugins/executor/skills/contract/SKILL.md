@@ -61,7 +61,30 @@ Map existing prose onto the four fields without dropping content. Keep each stat
 
 ## Starting a plan
 
-A project holds any number of plans, one per intent, in its plan directory. Copy `plan.template.md` from this skill's directory there as `<intent>-plan.md`, then replace the goal, decisions, and example checkpoint. Checkpoint numbers are scoped to their plan.
+A project's plans form a tree in its plan directory. Name each plan for its intent alone.
+
+- **Leaf.** Write a plan with no subplans as one file, `<intent>.md`. Copy `leaf.template.md` from this skill's directory, then replace the vision, decisions, and example checkpoints.
+- **Branch.** Write a plan with subplans as a folder, `<intent>/`. Copy `vision.template.md` to `01 Vision.md` and `core.template.md` to `02 Core.md`. Add `03 Experience.md` for work a person uses. Put each subplan inside the folder as a leaf or a branch, by this same rule. `01 Vision.md` is required in a top-level branch and optional below it.
+- **Promotion.** When a leaf gains its first subplan, make the folder, move the leaf's `## Vision` section to `01 Vision.md` and the rest to `02 Core.md`, and edit no text.
+- **More than one file.** A plan with no subplans may also be a folder when it holds a long vision, an experience core, a diagram, or a schema. Keep an attachment in its plan's folder.
+
+Keep four keys in the frontmatter of the leaf file or of `02 Core.md`:
+
+| Key | Holds |
+| --- | --- |
+| `status` | `draft`, `approved`, `building`, or `closed` |
+| `goal` | One line |
+| `cards` | The board ids that slice this plan |
+| `needs` | The ids of plans that must close first |
+
+A plan's id is its path under the plans root without `.md`, a role file, or `closed/`, such as `app/service/api`. Promotion and closing keep it.
+
+- Record the user's approval in the plan's own file, then set `status: approved`. Approval is per plan: build a subplan once it and its parent's `02 Core.md` are approved, while its siblings stay drafts.
+- Write in `02 Core.md` what each subplan owns and what crosses between subplans. Change a crossing after a subplan is `building` only through a new checkpoint in the core.
+- Close a plan by setting `status: closed`. Move a closed top-level plan to `closed/` in its project folder, and leave a closed subplan inside its open parent.
+- Never write the table in a `00 Index.md` by hand. Run the index command the project's instructions name.
+
+Checkpoint numbers are scoped to the file that holds them. A core's checkpoints are the work that belongs to no single subplan.
 
 ## Check after every edit
 

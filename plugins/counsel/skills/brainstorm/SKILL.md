@@ -35,13 +35,16 @@ Ask only what changes the plan and no file or search answers, in one plain-text 
 
 ## The plan file
 
-One file holds the brainstorm record and becomes the plan. Create it when the first decision lands.
+One plan holds the brainstorm record and becomes the plan. Create it when the first decision lands.
 
-Write it where the user's instructions say plans go. When they say nothing, use `plans/<intent>.md` at the project root, or `~/.claude/plans/<intent>.md` before a project exists, and copy it into the project once one does.
+Write it where the user's instructions say plans go, in the form they give. When they say nothing, use `plans/<intent>.md` at the project root, or `~/.claude/plans/<intent>.md` before a project exists, and copy it into the project once one does.
 
-- Never a second document, a research-report folder, or a notes vault.
+- Write a plan with no parts as one file. When the work splits into parts that can be planned or built apart, make the plan a folder named for the intent: the vision in one file, the core plan in another, and one plan per part beside them. `executor:contract` holds the layout under Starting a plan.
+- Give each part its own status and ask approval per part. The core plan and one part approved is enough to start building that part while the others are still drafts.
+- Put in the core plan what each part owns and what crosses between parts.
+- Never write the record to a research-report folder or a notes vault.
 
-Sections, in order: Goal; Wants (the user's words, each traced into the plan); Decisions (choice, reason, the user's or yours); Facts (verified with source, or assumed); Agents; Checkpoints.
+Sections, in order: Vision (the goal in a line, then Wants: the user's words, each traced into the plan); Decisions (choice, reason, the user's or yours); Facts (verified with source, or assumed); Agents; Checkpoints. In a folder, Vision is its own file and the rest is the core plan.
 
 **Agents** divides the work. Per checkpoint: who does it (main session or a named agent), model and effort, what runs in parallel, what the delegate reads. Work that depends on this conversation stays in the main session.
 

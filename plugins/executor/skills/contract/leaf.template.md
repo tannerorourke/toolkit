@@ -1,8 +1,19 @@
-# Project plan
+---
+status: draft
+goal: One line saying what this plan delivers.
+cards: []
+needs: []
+---
 
-## Goal
+# Word count tool
 
-One paragraph: what this project delivers and for whom.
+## Vision
+
+One paragraph of background: what this plan delivers and for whom.
+
+| # | Want | Where the plan holds it |
+| --- | --- | --- |
+| W1 | The user's words, quoted | The decision or checkpoint that satisfies it |
 
 ## Decisions
 
@@ -34,4 +45,3 @@ Commit-sized and individually validated. When a checkpoint is done, append a sho
 **Acceptance:** `summary.html` exists; `python3 wc_tool.py --html sample.txt` writes `summary.html` showing `3 words`; the page matches every state in `artifacts/design/summary/handoff.md`, checked by the verifier.
 
 **Non-goals:** no layout decided here; no styling beyond the approved design's tokens.
-
