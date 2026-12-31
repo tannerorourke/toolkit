@@ -34,7 +34,7 @@ Inside a plan's checkpoints section, each checkpoint is:
 
 ## Runnable clauses
 
-The gate (`scripts/gate.py`) decides two clause shapes without judgment; the verifier judges the rest.
+The gate (`${CLAUDE_PLUGIN_ROOT}/scripts/gate.py`) decides two clause shapes without judgment; the verifier judges the rest.
 
 ```
 **Acceptance:** `$ python3 -m pytest -q`; `src/a.py` exists; `f` documents its return value.
@@ -50,6 +50,11 @@ The gate (`scripts/gate.py`) decides two clause shapes without judgment; the ver
 2. Write Acceptance first. If a clause cannot name a command, file, or count, the checkpoint is not understood yet.
 3. Write Deliverable so every path an Acceptance clause names is created by it.
 4. Fill Inputs and Non-goals.
+
+Validate inside the checkpoint that builds the thing. A check that can run now in a sandbox, such as a fixture tree, a temp directory, or a test database, is an Acceptance clause of that checkpoint: run it there and move on.
+
+- Give validation its own checkpoint only when the check needs something a sandbox cannot give: the user's judgment on a design, a real device, production data, or money spent.
+- Never write a checkpoint that waits on an event outside the plan, such as the next time a feature is used. Fix what that event reveals as a bug when it happens.
 
 ## A screen in a plan
 
