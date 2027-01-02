@@ -10,6 +10,7 @@ Claude Code plugins I work with every day. Grouped by subject-matter area to hel
 | `counsel` | Three skills for thinking before building: `brainstorm` (an open idea to an approved plan file), `opinion` (an adversarial read of a plan already on the table) and `research` (tiered multi-source research to a cited report, with a research agent and a citation checker). |
 | `smithy` | Making the tools themselves: `create-skill` (write, validate and repair an Agent Skill) and `create-agent` (reason an agent design through to a brief before building it). |
 | `odd-job` | Three skills for running claude in non-standard situations. `run-wsl` helps run memory-heavy ops safely in Windows or Linux/WSL, `monitor-proc` instructs claude to how to monitor an event (code finishing, status updating, etc) through an agent running heartbeats. `ssh` gives Claude instructions to operate in a remote system via explicit user-given credentials. Created with ML workloads in mind. |
+| [`task`](plugins/task/README.md) | `capture` saves a thought with its context. `triage` sorts the inbox, links existing work, and flags pending reminders. Both skills run in Claude Code and Codex. |
 
 > Skills reference *related* skills across the plugins in their footer. The plugins work perfectly fine without all installed.
 Each plugin installs alone. A skill that helps another names it with its plugin prefix (`squire:use-voice`, `counsel:research`) and works without it.
@@ -33,7 +34,7 @@ To change the plugins, clone the repository and add the working tree as its own 
 ```bash
 git clone https://github.com/tannerorourke/toolkit
 claude plugin marketplace add ./toolkit
-claude plugin install executor@toolkit    # and guild, squire, counsel, smithy, odd-job the same way
+claude plugin install executor@toolkit    # and guild, squire, counsel, smithy, odd-job, task the same way
 ```
 
 ## The loop

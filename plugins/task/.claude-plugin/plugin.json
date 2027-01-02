@@ -1,0 +1,10 @@
+{
+  "name": "task",
+  "version": "0.1.0",
+  "author": {
+    "name": "Tanner O'Rourke"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/tannerorourke/toolkit",
+  "description": "Save a thought in a Markdown inbox with capture. Use triage to connect notes, track commitments, and flag requests that still need attention."
+}
